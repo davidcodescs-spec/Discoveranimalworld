@@ -86,5 +86,27 @@
   <footer>
     <p>Discover Animal World</p>
   </footer>
+  <script>
+    const toggleBtn = document.getElementById("theme-toggle");
+
+    function updateButton(theme) {
+      const isDark = theme === "dark";
+      toggleBtn.setAttribute("aria-pressed", isDark);
+      toggleBtn.textContent = isDark ? "Light mode" : "Dark mode";
+    }
+
+    // Set initial button text to match the loaded theme
+    updateButton(document.documentElement.getAttribute("data-theme"));
+
+    // Listen for clicks on the button
+    toggleBtn.addEventListener("click", () => {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+      
+      document.documentElement.setAttribute("data-theme", nextTheme);
+      localStorage.setItem("theme", nextTheme);
+      updateButton(nextTheme);
+    });
+  </script>
 </body>
 </html>
