@@ -96,35 +96,21 @@ footer {
   margin-top: 30px;
 }
 
-/* Stack cards on small screens */
-@media (max-width: 600px) {
-  .card {
-    flex-direction: column;
-  }
-  .card img {
-    width: 100%;
-  }
-}
-
 :root {
   --bg: #ffffff;
   --text: #111827;
   --surface: #f3f4f6;
 }
-
 html[data-theme="dark"] {
   --bg: #0f172a;
   --text: #f8fafc;
   --surface: #1e293b;
-}
-
-body {
+}body {
   margin: 0;
   background-color: var(--bg);
   color: var(--text);
   transition: background-color 0.25s ease, color 0.25s ease;
 }
-
 .theme-toggle {
   background-color: var(--surface);
   color: var(--text);
